@@ -71,7 +71,9 @@ public class BankingServiceHelper {
 	}
 	
 	public AddressDetails convertToAddressDomain(Address address) {
-		
+		if (address == null) {
+			return null;
+		}
 		return AddressDetails.builder().address1(address.getAddress1())
 				.address2(address.getAddress2())
 				.city(address.getCity())
@@ -82,7 +84,9 @@ public class BankingServiceHelper {
 	}
 	
 	public Address convertToAddressEntity(AddressDetails addressDetails) {
-		
+		if (addressDetails == null) {
+			return null;
+		}
 		return Address.builder().address1(addressDetails.getAddress1())
 				.address2(addressDetails.getAddress2())
 				.city(addressDetails.getCity())
@@ -93,7 +97,9 @@ public class BankingServiceHelper {
 	}
 	
 	public ContactDetails convertToContactDomain(Contact contact) {
-		
+		if (contact == null) {
+			return null;
+		}
 		return ContactDetails.builder()
 				.emailId(contact.getEmailId())
 				.homePhone(contact.getHomePhone())
@@ -102,7 +108,9 @@ public class BankingServiceHelper {
 	}
 	
 	public Contact convertToContactEntity(ContactDetails contactDetails) {
-		
+		if (contactDetails == null) {
+			return null;
+		}
 		return Contact.builder()
 				.emailId(contactDetails.getEmailId())
 				.homePhone(contactDetails.getHomePhone())
@@ -111,7 +119,9 @@ public class BankingServiceHelper {
 	}
 	
 	public BankInformation convertToBankInfoDomain(BankInfo bankInfo) {
-		
+		if (bankInfo == null) {
+			return null;
+		}
 		return BankInformation.builder()
 				.branchCode(bankInfo.getBranchCode())
 				.branchName(bankInfo.getBranchName())
@@ -121,7 +131,9 @@ public class BankingServiceHelper {
 	}
 	
 	public BankInfo convertToBankInfoEntity(BankInformation bankInformation) {
-		
+		if (bankInformation == null) {
+			return null;
+		}
 		return BankInfo.builder()
 				.branchCode(bankInformation.getBranchCode())
 				.branchName(bankInformation.getBranchName())

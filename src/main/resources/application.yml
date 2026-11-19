@@ -4,8 +4,18 @@ server.servlet.context-path: /bank-api
 spring.security.user.name: bankapp
 spring.security.user.password: changeit
 
-# Enabling H2 Console
 spring:
+  datasource:
+    url: jdbc:h2:mem:bankdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+# Enabling H2 Console
   h2:
     console:
       enabled: true
