@@ -1,4 +1,4 @@
-# Banking Application using Java8, Spring Boot, Spring Security and H2 DB
+# Banking Application using Java 17, Spring Boot and H2 DB
 
 RESTful API to simulate simple banking operations. 
 
@@ -38,7 +38,7 @@ https://projectlombok.org/setup/eclipse
 
 ### Prerequisites
 
-* Java 8
+* Java 17
 * Spring Tool Suite 4 or similar IDE
 * [Maven](https://maven.apache.org/) - Dependency Management
 
@@ -64,7 +64,7 @@ spring-security-test
 Please find the Rest API documentation in the below url
 
 ```
-http://localhost:8989/bank-api/swagger-ui.html
+http://localhost:8989/bank-api/swagger-ui/index.html
 
 ```
 
@@ -84,6 +84,19 @@ http://localhost:8989/bank-api/h2-console/
 
 2. Browse to <project-root>/src/test/resources to find sample requests to add customer and accounts.
 
+### Basic CRUD Endpoints
+
+The API supports CRUD operations for customers and accounts. Use JSON request bodies for create and update:
+
+| Operation | Method and path |
+| --- | --- |
+| List accounts | `GET /bank-api/accounts` |
+| Create account | `POST /bank-api/accounts/add/{customerNumber}` |
+| Read account | `GET /bank-api/accounts/{accountNumber}` |
+| Update account | `PUT /bank-api/accounts/{accountNumber}` |
+| Delete account | `DELETE /bank-api/accounts/{accountNumber}` |
+
+For update requests, the `accountNumber` in the JSON body must match the number in the path. Customer CRUD endpoints are under `/bank-api/customers`.
 
 ## Authors
 

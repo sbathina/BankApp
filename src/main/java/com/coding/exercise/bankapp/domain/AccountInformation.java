@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import javax.validation.constraints.NotNull;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,6 +16,7 @@ import lombok.Setter;
 @Builder
 public class AccountInformation {
 
+	@NotNull
 	private Long accountNumber;
 	
 	private BankInformation bankInformation;

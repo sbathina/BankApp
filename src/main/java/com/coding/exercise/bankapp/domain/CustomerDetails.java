@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import javax.validation.constraints.NotNull;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -18,7 +19,7 @@ public class CustomerDetails {
     private String lastName;
     
     private String middleName;
-    
+    @NotNull
     private Long customerNumber;
     
     private String status;

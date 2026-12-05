@@ -17,10 +17,14 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.authorizeRequests().antMatchers("/").permitAll().and()
-                .authorizeRequests().antMatchers("/h2-console/**").permitAll();
-
-        httpSecurity.csrf().disable();
-        httpSecurity.headers().frameOptions().disable();
+        httpSecurity
+                .authorizeRequests()
+                .antMatchers("/", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/h2-console/**", "/actuator/**")
+                .permitAll()
+                .anyRequest()
+                .permitAll()
+                .and()
+                .csrf().disable()
+                .headers().frameOptions().disable();
     }
 }
